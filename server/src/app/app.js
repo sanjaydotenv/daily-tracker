@@ -5,7 +5,14 @@ import userRoutes from "../routes/user.routes.js";
 const app = express();
 
 // Middlewares
-app.use(cors());
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://daily-tracker-1-o4fy.onrender.com",
+    ],
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -19,4 +26,3 @@ app.get("/", (req, res) => {
 app.use("/api/users", userRoutes);
 
 export default app;
-
