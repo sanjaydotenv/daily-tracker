@@ -1,8 +1,5 @@
 import app from "./app/app.js";
 import connectDB from "./config/db.js";
-import dns from "node:dns";
-
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 const PORT = process.env.PORT || 5000;
 
